@@ -52,10 +52,11 @@ export default function SankeyChart({ esdName, esdInput, tdLoss, substations, na
     const lossH = yScale(tdLoss);
     const lossY = 0;
 
-    // Substation nodes — stacked, proportional height
-    let curY = yScale(tdLoss); // start below the loss block
+    // Substation nodes — stacked, proportional to billed energy
+    // tdLoss + sum(ss.energyBilled) = esdInput so heights fill drawH exactly
+    let curY = yScale(tdLoss);
     const ssNodes = substations.map(ss => {
-      const nh = yScale(ss.energyInput);
+      const nh = yScale(ss.energyBilled);
       const node = { ss, y: curY, h: nh };
       curY += nh;
       return node;

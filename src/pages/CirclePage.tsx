@@ -24,7 +24,7 @@ export default function CirclePage() {
     <div className="flex flex-col h-screen bg-[#f0ede8]">
       <Header context="Assam State" />
       <Breadcrumb crumbs={[{ label: 'Circles', to: '/' }]} activeLabel={`${circle?.name ?? circleId} Circle`} subLabel="ESD performance" />
-      <KPICards data={kpi} inputLabel="ENERGY INPUT" billedLabel="ENERGY BILLED" />
+      <KPICards data={kpi} inputLabel="ENERGY INPUT" billedLabel="ENERGY BILLED" atcUnit="" />
       <div className="flex-1 m-3 bg-white rounded-lg border border-gray-200 overflow-hidden" style={{ minHeight: 0 }}>
         <BubbleChart
           nodes={nodes}

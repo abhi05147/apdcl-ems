@@ -4,13 +4,14 @@ interface Props {
   data: KPIData;
   inputLabel?: string;
   billedLabel?: string;
+  atcUnit?: string;
 }
 
 function fmt(n: number, decimals = 0) {
   return n.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
-export default function KPICards({ data, inputLabel = 'TOTAL ENERGY INPUT', billedLabel = 'ENERGY BILLED' }: Props) {
+export default function KPICards({ data, inputLabel = 'TOTAL ENERGY INPUT', billedLabel = 'ENERGY BILLED', atcUnit }: Props) {
   const cards = [
     {
       label: inputLabel,
@@ -43,7 +44,7 @@ export default function KPICards({ data, inputLabel = 'TOTAL ENERGY INPUT', bill
     {
       label: 'AT&C LOSS',
       value: `${fmt(data.atcLoss, 1)}%`,
-      unit: data.collectionEff !== undefined ? 'across all circles' : '',
+      unit: atcUnit ?? (data.collectionEff !== undefined ? 'across all circles' : ''),
       color: 'text-red-600',
       border: 'border-l-2 border-red-500',
     },
