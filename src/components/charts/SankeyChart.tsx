@@ -17,11 +17,25 @@ export default function SankeyChart({ esdName, esdInput, tdLoss, substations, na
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!svgRef.current || substations.length === 0) return;
+    if (!svgRef.current) return;
     const el = svgRef.current;
     const container = el.parentElement!;
-    const W = container.clientWidth;
-    const H = container.clientHeight;
+    const { width: W, height: H } = container.getBoundingClientRect();
+
+    // Guard: need real dimensions and valid data
+    if (W < 10 || H < 10 || substations.length === 0 || esdInput <= 0) {
+      d3.select(el).selectAll('*').remove();
+      el.setAttribute('width', String(W || 0));
+      el.setAttribute('height', String(H || 0));
+      if (substations.length === 0 || esdInput <= 0) {
+        const svg = d3.select(el);
+        svg.append('text')
+          .attr('x', W / 2).attr('y', H / 2)
+          .attr('text-anchor', 'middle').attr('font-size', 13).attr('fill', '#9ca3af')
+          .text('No substation data available for this ESD');
+      }
+      return;
+    }
 
     d3.select(el).selectAll('*').remove();
     el.setAttribute('width', String(W));
@@ -146,10 +160,8 @@ export default function SankeyChart({ esdName, esdInput, tdLoss, substations, na
   }, [substations, esdName, esdInput, tdLoss, navigate, navigateBase]);
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex-1 relative">
-        <svg ref={svgRef} className="w-full h-full" />
-      </div>
+    <div className="w-full h-full overflow-hidden">
+      <svg ref={svgRef} style={{ display: 'block', width: '100%', height: '100%' }} />
     </div>
   );
 }
